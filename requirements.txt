@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+seaborn
+notebook
+ipywidgets
+flake8
+pytest
+torch
+torchsummary
+livelossplot
+tqdm

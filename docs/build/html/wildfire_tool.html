@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wildfire_tool package &mdash; Zaca 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=01f34227"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="wildfire_tool" href="modules.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Zaca
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">wildfire_tool</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">wildfire_tool package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-wildfire_tool.dataset">wildfire_tool.dataset module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.dataset.RollingWindowDataset"><code class="docutils literal notranslate"><span class="pre">RollingWindowDataset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.dataset.load_flatten_data"><code class="docutils literal notranslate"><span class="pre">load_flatten_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.dataset.prepare_data_loaders"><code class="docutils literal notranslate"><span class="pre">prepare_data_loaders()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-wildfire_tool.models">wildfire_tool.models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.ConvLSTM"><code class="docutils literal notranslate"><span class="pre">ConvLSTM</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.ConvLSTMCell"><code class="docutils literal notranslate"><span class="pre">ConvLSTMCell</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.Decoder"><code class="docutils literal notranslate"><span class="pre">Decoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.Seq2Seq"><code class="docutils literal notranslate"><span class="pre">Seq2Seq</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.loss_function"><code class="docutils literal notranslate"><span class="pre">loss_function()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.train_vae"><code class="docutils literal notranslate"><span class="pre">train_vae()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.models.update_plot"><code class="docutils literal notranslate"><span class="pre">update_plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-wildfire_tool.utils">wildfire_tool.utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.generate_new_images"><code class="docutils literal notranslate"><span class="pre">generate_new_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.mse"><code class="docutils literal notranslate"><span class="pre">mse()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.plot_compare"><code class="docutils literal notranslate"><span class="pre">plot_compare()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.plot_da_results"><code class="docutils literal notranslate"><span class="pre">plot_da_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.plot_sequence"><code class="docutils literal notranslate"><span class="pre">plot_sequence()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.save_lowest_mse_images"><code class="docutils literal notranslate"><span class="pre">save_lowest_mse_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.set_device"><code class="docutils literal notranslate"><span class="pre">set_device()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.utils.visualize_lowest_mse_images"><code class="docutils literal notranslate"><span class="pre">visualize_lowest_mse_images()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-wildfire_tool.da">wildfire_tool.da module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.KalmanGain"><code class="docutils literal notranslate"><span class="pre">KalmanGain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.covariance_matrix"><code class="docutils literal notranslate"><span class="pre">covariance_matrix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.mse"><code class="docutils literal notranslate"><span class="pre">mse()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.param_search"><code class="docutils literal notranslate"><span class="pre">param_search()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.perform_da"><code class="docutils literal notranslate"><span class="pre">perform_da()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.update_background_covariance"><code class="docutils literal notranslate"><span class="pre">update_background_covariance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wildfire_tool.da.update_prediction"><code class="docutils literal notranslate"><span class="pre">update_prediction()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-wildfire_tool">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Zaca</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">wildfire_tool</a></li>
+      <li class="breadcrumb-item active">wildfire_tool package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/wildfire_tool.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="wildfire-tool-package">
+<h1>wildfire_tool package<a class="headerlink" href="#wildfire-tool-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-wildfire_tool.dataset">
+<span id="wildfire-tool-dataset-module"></span><h2>wildfire_tool.dataset module<a class="headerlink" href="#module-wildfire_tool.dataset" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.dataset.</span></span><span class="sig-name descname"><span class="pre">RollingWindowDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/dataset.html#RollingWindowDataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></p>
+<dl class="simple">
+<dt>A custom dataset class for creating rolling window sequences</dt><dd><p>from a collection of images.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>images</strong> (<em>np.ndarray</em>) – Array of images.</p></li>
+<li><p><strong>sequence_length</strong> (<em>int</em>) – Length of the sequences to be generated.</p></li>
+<li><p><strong>step</strong> (<em>int</em>) – Step size between the start of each sequence.</p></li>
+<li><p><strong>transform</strong> (<em>callable</em><em>, </em><em>optional</em>) – Optional transform to be applied on a sequence.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset.images">
+<span class="sig-name descname"><span class="pre">images</span></span><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset.images" title="Link to this definition"></a></dt>
+<dd><p>Array of images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset.sequence_length">
+<span class="sig-name descname"><span class="pre">sequence_length</span></span><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset.sequence_length" title="Link to this definition"></a></dt>
+<dd><p>Length of the sequences to be generated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset.step">
+<span class="sig-name descname"><span class="pre">step</span></span><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset.step" title="Link to this definition"></a></dt>
+<dd><p>Step size between the start of each sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset.transform" title="Link to this definition"></a></dt>
+<dd><p>Optional transform to be applied on a sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable, optional</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.RollingWindowDataset.indices">
+<span class="sig-name descname"><span class="pre">indices</span></span><a class="headerlink" href="#wildfire_tool.dataset.RollingWindowDataset.indices" title="Link to this definition"></a></dt>
+<dd><p>List of indices representing the start of each sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of list of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">_create_indices():</span></span></dt>
+<dd><p>Creates indices for the rolling window sequences.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__len__():</span></span></dt>
+<dd><p>Returns the total number of sequences.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__getitem__(idx):</span></span></dt>
+<dd><p>Returns a single sequence and its corresponding label.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.load_flatten_data">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.dataset.</span></span><span class="sig-name descname"><span class="pre">load_flatten_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/dataset.html#load_flatten_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.dataset.load_flatten_data" title="Link to this definition"></a></dt>
+<dd><p>Load data from a given file path and flatten it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data_path</strong> (<em>str</em>) – The file path to the data file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple containing the original data and the flattened data.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.dataset.prepare_data_loaders">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.dataset.</span></span><span class="sig-name descname"><span class="pre">prepare_data_loaders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/dataset.html#prepare_data_loaders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.dataset.prepare_data_loaders" title="Link to this definition"></a></dt>
+<dd><p>Prepares data loaders for training and validation datasets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>train</strong> (<em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – The training data.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of samples per batch. Defaults to 16.</p></li>
+<li><p><strong>val_split</strong> (<em>float</em><em>, </em><em>optional</em>) – The fraction of the dataset to be used for validation. Defaults to 0.2.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Data loaders for the training and validation datasets.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of DataLoader</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-wildfire_tool.models">
+<span id="wildfire-tool-models-module"></span><h2>wildfire_tool.models module<a class="headerlink" href="#module-wildfire_tool.models" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.models.ConvLSTM">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">ConvLSTM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#ConvLSTM"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.ConvLSTM" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Forward pass through the ConvLSTM cell for one time step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>torch.Tensor</em>) – Input tensor for the current time step.</p></li>
+<li><p><strong>H_prev</strong> (<em>torch.Tensor</em>) – Previous hidden state tensor.</p></li>
+<li><p><strong>C_prev</strong> (<em>torch.Tensor</em>) – Previous cell state tensor.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>torch.Tensor</em> – The current hidden state tensor.</p></li>
+<li><p><em>torch.Tensor</em> – The current cell state tensor.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.ConvLSTM.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#ConvLSTM.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.ConvLSTM.forward" title="Link to this definition"></a></dt>
+<dd><p>Performs forward pass through the ConvLSTM model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>X</strong> (<em>torch.Tensor</em>) – <dl class="simple">
+<dt>Input tensor of shape (batch_size, num_channels, seq_len,</dt><dd><p>height, width), representing a frame sequence.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>Output tensor of shape (batch_size, out_channels, seq_len,</dt><dd><p>height, width).</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.models.ConvLSTMCell">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">ConvLSTMCell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#ConvLSTMCell"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.ConvLSTMCell" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>A single ConvLSTM cell module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>in_channels</strong> (<em>int</em>) – Number of input channels.</p></li>
+<li><p><strong>out_channels</strong> (<em>int</em>) – Number of output channels.</p></li>
+<li><p><strong>kernel_size</strong> (<em>int</em><em> or </em><em>tuple</em>) – Size of the convolutional kernels.
+Can be an integer or a tuple of two integers.</p></li>
+<li><p><strong>padding</strong> (<em>int</em><em> or </em><em>tuple</em>) – Padding added to the input data before applying convolution.
+Can be an integer
+or a tuple of two integers.</p></li>
+<li><p><strong>activation</strong> (<em>str</em>) – Activation function to be used in the cell (“tanh” or “relu”).</p></li>
+<li><p><strong>frame_size</strong> (<em>tuple</em>) – Size of the input frames in the format (height, width).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.ConvLSTMCell.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H_prev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C_prev</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#ConvLSTMCell.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.ConvLSTMCell.forward" title="Link to this definition"></a></dt>
+<dd><p>Performs forward pass through the ConvLSTM cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>torch.Tensor</em>) – Input tensor of shape (batch_size, num_channels, height, width).</p></li>
+<li><p><strong>H_prev</strong> (<em>torch.Tensor</em>) – Previous hidden state tensor of shape (batch_size, out_channels,
+height, width).</p></li>
+<li><p><strong>C_prev</strong> (<em>torch.Tensor</em>) – Previous cell state tensor of shape (batch_size, out_channels,
+height, width).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Current hidden state (H) and cell state (C) tensors, both of shape
+(batch_size, out_channels, height, width).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">Decoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Decoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Decoder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Decoder module for the VAE model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>None</strong></p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder.fc">
+<span class="sig-name descname"><span class="pre">fc</span></span><a class="headerlink" href="#wildfire_tool.models.Decoder.fc" title="Link to this definition"></a></dt>
+<dd><p>Fully connected layer for the decoder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Linear</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder.dec1">
+<span class="sig-name descname"><span class="pre">dec1</span></span><a class="headerlink" href="#wildfire_tool.models.Decoder.dec1" title="Link to this definition"></a></dt>
+<dd><p>First convolutional transpose layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.ConvTranspose2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder.dec2">
+<span class="sig-name descname"><span class="pre">dec2</span></span><a class="headerlink" href="#wildfire_tool.models.Decoder.dec2" title="Link to this definition"></a></dt>
+<dd><p>Second convolutional transpose layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.ConvTranspose2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder.dec3">
+<span class="sig-name descname"><span class="pre">dec3</span></span><a class="headerlink" href="#wildfire_tool.models.Decoder.dec3" title="Link to this definition"></a></dt>
+<dd><p>Third convolutional transpose layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.ConvTranspose2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Decoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Decoder.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Decoder.forward" title="Link to this definition"></a></dt>
+<dd><p>Performs forward pass through the decoder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>z</strong> (<em>torch.Tensor</em>) – Input tensor of shape (batch_size, 128).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output tensor of shape (batch_size, 1, 32, 32).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">Encoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Encoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Encoder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<p>Encoder module for a Variational Autoencoder (VAE).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>None</strong></p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.enc1">
+<span class="sig-name descname"><span class="pre">enc1</span></span><a class="headerlink" href="#wildfire_tool.models.Encoder.enc1" title="Link to this definition"></a></dt>
+<dd><p>First convolutional layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Conv2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.enc2">
+<span class="sig-name descname"><span class="pre">enc2</span></span><a class="headerlink" href="#wildfire_tool.models.Encoder.enc2" title="Link to this definition"></a></dt>
+<dd><p>Second convolutional layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Conv2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.enc3">
+<span class="sig-name descname"><span class="pre">enc3</span></span><a class="headerlink" href="#wildfire_tool.models.Encoder.enc3" title="Link to this definition"></a></dt>
+<dd><p>Third convolutional layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Conv2d</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.fc1">
+<span class="sig-name descname"><span class="pre">fc1</span></span><a class="headerlink" href="#wildfire_tool.models.Encoder.fc1" title="Link to this definition"></a></dt>
+<dd><p>First fully connected layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Linear</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.fc2">
+<span class="sig-name descname"><span class="pre">fc2</span></span><a class="headerlink" href="#wildfire_tool.models.Encoder.fc2" title="Link to this definition"></a></dt>
+<dd><p>Second fully connected layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>nn.Linear</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Encoder.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Encoder.forward" title="Link to this definition"></a></dt>
+<dd><p>Performs forward pass through the encoder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>x</strong> (<em>torch.Tensor</em>) – Input tensor.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple containing the reparameterized output mean,
+and log variance.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Encoder.reparameterize">
+<span class="sig-name descname"><span class="pre">reparameterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logvar</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Encoder.reparameterize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Encoder.reparameterize" title="Link to this definition"></a></dt>
+<dd><p>Reparameterizes the input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mu</strong> (<em>torch.Tensor</em>) – Mean of the input.</p></li>
+<li><p><strong>logvar</strong> (<em>torch.Tensor</em>) – Log variance of the input.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reparameterized output.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="wildfire_tool.models.Seq2Seq">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">Seq2Seq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Seq2Seq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Seq2Seq" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></p>
+<dl class="simple">
+<dt>A Seq2Seq neural network model for sequence-to-sequence</dt><dd><p>tasks using ConvLSTM layers.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_channels</strong> (<em>int</em>) – Number of input channels.</p></li>
+<li><p><strong>num_kernels</strong> (<em>int</em>) – Number of ConvLSTM kernels (output channels) in each layer.</p></li>
+<li><p><strong>kernel_size</strong> (<em>int</em><em> or </em><em>tuple</em>) – <dl class="simple">
+<dt>Size of the convolutional kernels. Can be an integer or a</dt><dd><p>tuple of two integers.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>padding</strong> (<em>int</em><em> or </em><em>tuple</em>) – Padding added to the input data before applying convolution.
+Can be an integer
+or a tuple of two integers.</p></li>
+<li><p><strong>activation</strong> (<em>callable</em>) – Activation function to be used in ConvLSTM layers.</p></li>
+<li><p><strong>frame_size</strong> (<em>tuple</em>) – Size of the input frames in the format (height, width).</p></li>
+<li><p><strong>num_layers</strong> (<em>int</em>) – Number of ConvLSTM layers in the model.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Seq2Seq.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Seq2Seq.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Seq2Seq.forward" title="Link to this definition"></a></dt>
+<dd><p>Forward pass through the Seq2Seq model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>X</strong> (<em>torch.Tensor</em>) – Input tensor containing a sequence of frames.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The predicted output frame after passing through the model.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Seq2Seq.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Seq2Seq.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Seq2Seq.load" title="Link to this definition"></a></dt>
+<dd><p>Load the model state from a specified file path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – The file path from which to load the model state.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Seq2Seq.predict_convlstm">
+<span class="sig-name descname"><span class="pre">predict_convlstm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_seq</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Seq2Seq.predict_convlstm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Seq2Seq.predict_convlstm" title="Link to this definition"></a></dt>
+<dd><p>Predict using the ConvLSTM model for a given input sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_seq</strong> (<em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – The input sequence to the ConvLSTM model. It should be a NumPy
+array or a Torch tensor with the shape (seq_len, frames[0],
+frames[1]) or (1, 1, seq_len, frames[0], frames[1]).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The predicted observations from the ConvLSTM model.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the input_seq is not a NumPy array or a Torch tensor.
+    If the input_seq does not have the correct shape.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="wildfire_tool.models.Seq2Seq.train_convlstm">
+<span class="sig-name descname"><span class="pre">train_convlstm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">train_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">criterion</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saving_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'best_model.pth'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#Seq2Seq.train_convlstm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.Seq2Seq.train_convlstm" title="Link to this definition"></a></dt>
+<dd><p>Train the Seq2Seq model for a specified number of epochs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_epochs</strong> (<em>int</em>) – The number of training epochs.</p></li>
+<li><p><strong>train_loader</strong> (<em>torch.utils.data.DataLoader</em>) – DataLoader for the training dataset.</p></li>
+<li><p><strong>val_loader</strong> (<em>torch.utils.data.DataLoader</em>) – DataLoader for the validation dataset.</p></li>
+<li><p><strong>criterion</strong> (<em>callable</em>) – The loss function used for training and validation.</p></li>
+<li><p><strong>optimizer</strong> (<em>torch.optim.Optimizer</em>) – The optimizer used for updating model parameters during training.</p></li>
+<li><p><strong>device</strong> (<em>torch.device</em>) – The device (CPU or GPU) on which the training should be performed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.models.loss_function">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">loss_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recon_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logvar</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#loss_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.loss_function" title="Link to this definition"></a></dt>
+<dd><p>Calculates the loss function for a variational autoencoder using the
+binary cross-entropy loss and the Kullback-Leibler divergence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>recon_x</strong> (<em>torch.Tensor</em>) – The reconstructed input.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em>) – The original input.</p></li>
+<li><p><strong>mu</strong> (<em>torch.Tensor</em>) – The mean of the latent space distribution.</p></li>
+<li><p><strong>logvar</strong> (<em>torch.Tensor</em>) – The logarithm of the variance of the latent space distribution.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated loss value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.models.train_vae">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">train_vae</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_loader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#train_vae"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.train_vae" title="Link to this definition"></a></dt>
+<dd><p>Trains a Variational Autoencoder (VAE) model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>encoder</strong> (<em>nn.Module</em>) – The encoder module of the VAE.</p></li>
+<li><p><strong>decoder</strong> (<em>nn.Module</em>) – The decoder module of the VAE.</p></li>
+<li><p><strong>train_loader</strong> (<em>DataLoader</em>) – The data loader for the training dataset.</p></li>
+<li><p><strong>val_loader</strong> (<em>DataLoader</em>) – The data loader for the validation dataset.</p></li>
+<li><p><strong>device</strong> (<em>torch.device</em>) – The device to run the training on (e.g., ‘cuda’ or ‘cpu’).</p></li>
+<li><p><strong>num_epochs</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of training epochs. Defaults to 50.</p></li>
+<li><p><strong>lr</strong> (<em>float</em><em>, </em><em>optional</em>) – The learning rate for the optimizer. Defaults to 1e-3.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Two lists containing the training and validation losses for each epoch.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of lists</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.models.update_plot">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.models.</span></span><span class="sig-name descname"><span class="pre">update_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_losses</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_losses</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/models.html#update_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.models.update_plot" title="Link to this definition"></a></dt>
+<dd><p>Update the plot with the training and validation losses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>epoch</strong> (<em>int</em>) – The current epoch number.</p></li>
+<li><p><strong>train_losses</strong> (<em>list</em><em> of </em><em>float</em>) – List of training losses for each epoch.</p></li>
+<li><p><strong>val_losses</strong> (<em>list</em><em> of </em><em>float</em>) – List of validation losses for each epoch.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-wildfire_tool.utils">
+<span id="wildfire-tool-utils-module"></span><h2>wildfire_tool.utils module<a class="headerlink" href="#module-wildfire_tool.utils" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.generate_new_images">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">generate_new_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">decoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_images</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#generate_new_images"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.generate_new_images" title="Link to this definition"></a></dt>
+<dd><p>Generates new images using the decoder of a Variational Autoencoder (VAE).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>decoder</strong> (<em>nn.Module</em>) – The decoder module of the VAE.</p></li>
+<li><p><strong>mu_value</strong> (<em>float</em>) – The mean value for the latent space.</p></li>
+<li><p><strong>std_value</strong> (<em>float</em>) – The standard deviation value for the latent space.</p></li>
+<li><p><strong>device</strong> (<em>torch.device</em>) – The device to run the decoder on (e.g., ‘cuda’ or ‘cpu’).</p></li>
+<li><p><strong>num_images</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of images to generate. Defaults to 100.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An array of generated images.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.mse">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">mse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#mse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.mse" title="Link to this definition"></a></dt>
+<dd><p>Computes the mean squared error (MSE) between two arrays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<em>np.ndarray</em>) – The first input array.</p></li>
+<li><p><strong>b</strong> (<em>np.ndarray</em>) – The second input array.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean squared error between the two arrays.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.plot_compare">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">plot_compare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(20,</span> <span class="pre">10)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#plot_compare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.plot_compare" title="Link to this definition"></a></dt>
+<dd><p>Plots a comparison between a raw data frame and a predicted data frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_data</strong> (<em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – The raw data frame to be plotted.</p></li>
+<li><p><strong>pred_data</strong> (<em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – The predicted data frame to be plotted.</p></li>
+<li><p><strong>figsize</strong> (<em>tuple</em><em> of </em><em>int</em><em>, </em><em>optional</em>) – Size of the figure. Defaults to (20, 10).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.plot_da_results">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">plot_da_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assimilated</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#plot_da_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.plot_da_results" title="Link to this definition"></a></dt>
+<dd><p>Plot the original image, the observation, and the assimilated image
+side by side.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>original</strong> (<em>np.ndarray</em>) – The original image.</p></li>
+<li><p><strong>observation</strong> (<em>np.ndarray</em>) – The observed image.</p></li>
+<li><p><strong>assimilated</strong> (<em>np.ndarray</em>) – The assimilated image.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.plot_sequence">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">plot_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(20,</span> <span class="pre">10)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#plot_sequence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.plot_sequence" title="Link to this definition"></a></dt>
+<dd><p>Plots the sequence of raw data frames and the predicted frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_data</strong> (<em>list</em><em> of </em><em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – List of raw data frames to be plotted.</p></li>
+<li><p><strong>pred_data</strong> (<em>np.ndarray</em><em> or </em><em>torch.Tensor</em>) – The predicted data frame to be plotted.</p></li>
+<li><p><strong>figsize</strong> (<em>tuple</em><em> of </em><em>int</em><em>, </em><em>optional</em>) – Size of the figure. Defaults to (20, 10).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.save_lowest_mse_images">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">save_lowest_mse_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generated_images_background</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'./images'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numpy_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'./images/generated_bkg.npy'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#save_lowest_mse_images"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.save_lowest_mse_images" title="Link to this definition"></a></dt>
+<dd><p>Save the top 5 generated images with the lowest mean squared error (MSE)
+compared to the original images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>generated_images_background</strong> (<em>np.ndarray</em>) – Array of generated images.</p></li>
+<li><p><strong>background_data</strong> (<em>np.ndarray</em>) – Array of original images.</p></li>
+<li><p><strong>output_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – Directory to save the images. Defaults to “./images”.</p></li>
+<li><p><strong>numpy_file</strong> (<em>str</em><em>, </em><em>optional</em>) – File path to save the numpy array of the top 5 images.
+Defaults to “./images/generated_bkg.npy”.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.set_device">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">set_device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#set_device"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.set_device" title="Link to this definition"></a></dt>
+<dd><p>Sets the device for PyTorch operations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> (<em>str</em><em>, </em><em>optional</em>) – The desired device (‘cpu’ or ‘cuda’). Defaults to ‘cpu’.</p></li>
+<li><p><strong>idx</strong> (<em>int</em><em>, </em><em>optional</em>) – The index of the GPU to use if ‘cuda’ is selected. Defaults to 0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The device string (‘cpu’ or ‘cuda:{idx}’).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.utils.visualize_lowest_mse_images">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.utils.</span></span><span class="sig-name descname"><span class="pre">visualize_lowest_mse_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generated_images_background</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/utils.html#visualize_lowest_mse_images"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.utils.visualize_lowest_mse_images" title="Link to this definition"></a></dt>
+<dd><p>Visualize the top 5 generated images with the lowest mean squared error
+(MSE) compared to the original images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>generated_images_background</strong> (<em>np.ndarray</em>) – Array of generated images.</p></li>
+<li><p><strong>background_data</strong> (<em>np.ndarray</em>) – Array of original images.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-wildfire_tool.da">
+<span id="wildfire-tool-da-module"></span><h2>wildfire_tool.da module<a class="headerlink" href="#module-wildfire_tool.da" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.KalmanGain">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">KalmanGain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#KalmanGain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.KalmanGain" title="Link to this definition"></a></dt>
+<dd><p>Calculate the Kalman Gain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>B</strong> (<em>np.ndarray</em>) – The prior error covariance matrix.</p></li>
+<li><p><strong>H</strong> (<em>np.ndarray</em>) – The observation model matrix.</p></li>
+<li><p><strong>R</strong> (<em>np.ndarray</em>) – The observation noise covariance matrix.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Kalman Gain matrix.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.covariance_matrix">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">covariance_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#covariance_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.covariance_matrix" title="Link to this definition"></a></dt>
+<dd><p>Calculate the covariance matrix for a given dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>X</strong> (<em>np.ndarray</em>) – A 2D array where each row represents a different variable, and each
+column represents a different observation.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Covariance matrix of the input data.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.mse">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">mse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y_obs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_pred</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#mse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.mse" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt>Calculate the mean squared error (MSE) between observed</dt><dd><p>and predicted values.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y_obs</strong> (<em>np.ndarray</em>) – Array of observed values.</p></li>
+<li><p><strong>y_pred</strong> (<em>np.ndarray</em>) – Array of predicted values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean squared error.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.param_search">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">param_search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">R_lst</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B_lst</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg_compr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred_compr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs_compr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#param_search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.param_search" title="Link to this definition"></a></dt>
+<dd><p>Perform parameter search to find the best scaling factors for the
+observation noise covariance matrix (R) and the
+background error covariance matrix (B).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>R_lst</strong> (<em>list</em><em> of </em><em>float</em>) – List of scaling factors for the observation noise covariance matrix.</p></li>
+<li><p><strong>B_lst</strong> (<em>list</em><em> of </em><em>float</em>) – List of scaling factors for the background error covariance matrix.</p></li>
+<li><p><strong>bg_compr</strong> (<em>list</em><em> of </em><em>np.ndarray</em>) – List of background model data used to compute the background error
+covariance matrix.</p></li>
+<li><p><strong>pred_compr</strong> (<em>np.ndarray</em>) – Array of prior state estimates.</p></li>
+<li><p><strong>obs_compr</strong> (<em>np.ndarray</em>) – Array of observed measurements.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>tuple</em> – The best (r, b) scaling factors based on the maximum MSE reduction.</p></li>
+<li><p><em>dict</em> – Dictionary containing the MSE reduction for each (r, b) pair.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.perform_da">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">perform_da</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pred_compr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs_compr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#perform_da"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.perform_da" title="Link to this definition"></a></dt>
+<dd><p>Perform data assimilation using the Kalman filter update equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>B</strong> (<em>np.ndarray</em>) – The prior error covariance matrix.</p></li>
+<li><p><strong>H</strong> (<em>np.ndarray</em>) – The observation model matrix.</p></li>
+<li><p><strong>R</strong> (<em>np.ndarray</em>) – The observation noise covariance matrix.</p></li>
+<li><p><strong>pred_compr</strong> (<em>list</em><em> of </em><em>np.ndarray</em>) – List of prior state estimates.</p></li>
+<li><p><strong>obs_compr</strong> (<em>list</em><em> of </em><em>np.ndarray</em>) – List of observed measurements.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of updated state estimates.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.update_background_covariance">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">update_background_covariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#update_background_covariance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.update_background_covariance" title="Link to this definition"></a></dt>
+<dd><p>Calculate the background error covariance matrix based on data from the
+past window_size time points.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_data</strong> (<em>list</em><em> of </em><em>np.ndarray</em>) – Each element is the model data at a specific time point.</p></li>
+<li><p><strong>window_size</strong> (<em>int</em><em>, </em><em>optional</em>) – The sliding window size for covariance calculation (default is 4).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated background error covariance matrix.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If there are not enough data points to calculate the covariance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wildfire_tool.da.update_prediction">
+<span class="sig-prename descclassname"><span class="pre">wildfire_tool.da.</span></span><span class="sig-name descname"><span class="pre">update_prediction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">K</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/wildfire_tool/da.html#update_prediction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#wildfire_tool.da.update_prediction" title="Link to this definition"></a></dt>
+<dd><p>Update the prediction based on the Kalman filter update equations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>np.ndarray</em>) – The prior state estimate.</p></li>
+<li><p><strong>K</strong> (<em>np.ndarray</em>) – The Kalman gain.</p></li>
+<li><p><strong>H</strong> (<em>np.ndarray</em>) – The observation model matrix.</p></li>
+<li><p><strong>y</strong> (<em>np.ndarray</em>) – The observed measurement.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The updated state estimate.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-wildfire_tool">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-wildfire_tool" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="wildfire_tool" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Nina Baumann, Yibin Gao, Mayeul Godinot, Ning Guan, Jing-Han Huang, Shengzhi Tian, Jade Ygouf, Enzo Zhang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
